@@ -41,9 +41,9 @@ def load_math_questions(file_path=None, tokenizer = None):
 
     #开始计算相似度高的题目列表similiar_questions
 
-    model = SentenceTransformer('AI_School_main_vllm/Embedding_model/all-MiniLM-l6-v2')
+    model = SentenceTransformer('MASTER/Embedding_model/all-MiniLM-l6-v2')
     # 存储解析后题库的文件路径
-    parsed_file_path = 'AI_School_main_vllm/agentclass/expand/openhermes/Embedding_bank/parsed_knowledge_points.pkl'
+    parsed_file_path = './Embedding_bank/parsed_knowledge_points.pkl'
 
     # 判断是否已经解析过，若存在已解析文件，则直接加载
     if os.path.exists(parsed_file_path):
@@ -57,7 +57,7 @@ def load_math_questions(file_path=None, tokenizer = None):
 
 
         # 读取 Parquet 文件并解析内容
-        file_path = 'AI_School_main_vllm/data/OpenHermes-2___5/openhermes2_5.json'
+        file_path = 'MASTER/data/OpenHermes-2___5/openhermes2_5.json'
         with open(file_path, 'r', encoding='utf-8') as f:
             df = json.load(f)
         # 选择从第9000行开始
@@ -191,15 +191,15 @@ def main():
     
     print("start......")
     # 加载本地模型（请确保模型路径正确）
-    engine_14B = vllm.LLM(model="AI_School_main_vllm/quantize_model/qwen2__5_14B")
+    engine_14B = vllm.LLM(model="MASTER/quantize_model/qwen2__5_14B")
     # 初始化分词器
     tokenizer = AutoTokenizer.from_pretrained(
-        "AI_School_main_vllm/quantize_model/qwen2__5_14B",
+        "MASTER/quantize_model/qwen2__5_14B",
         trust_remote_code=True
     )
     print("LLM is ready")
     # 加载上轮对话数据
-    file_path = "AI_School_main_vllm/agentclass/expand/openhermes/sbatch/output/second_turn.json"
+    file_path = "./sbatch/output/second_turn.json"
     prompt_new_questions, new_questions, similiar_answers, first_dialogs = load_math_questions(file_path, tokenizer)
     print("dialogs are ready")
     # 批量解题，获取历史记录

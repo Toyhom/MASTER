@@ -106,15 +106,15 @@ def main():
 # 创建采样参数对象
     print("start......")
     # 加载本地模型（请确保模型路径正确）
-    engine_7B = vllm.LLM(model="AI_School_main_vllm/quantize_model/qwen2__5_7B")
+    engine_7B = vllm.LLM(model="MASTER/quantize_model/qwen2__5_7B")
     # 初始化分词器
     tokenizer = AutoTokenizer.from_pretrained(
-        "AI_School_main_vllm/quantize_model/qwen2__5_7B",
+        "MASTER/quantize_model/qwen2__5_7B",
         trust_remote_code=True
     )
     print("LLM is ready")
     # 加载编程题目数据
-    file_path = "AI_School_main_vllm/data/OpenHermes-2___5/openhermes2_5.json"
+    file_path = "MASTER/data/OpenHermes-2___5/openhermes2_5.json"
     prompt_questions,questions, answers = load_sharegpt_data(file_path,tokenizer)
     print("questions are ready")
     # 批量解题，获取历史记录

@@ -103,7 +103,7 @@ def main():
     
     print("start......")
     # 加载本地模型（请确保模型路径正确）
-    engine_14B = vllm.LLM(model="AI_School_main_vllm/quantize_model/qwen2__5_14B")
+    engine_14B = vllm.LLM(model="MASTER/quantize_model/qwen2__5_14B")
     # 初始化分词器
     tokenizer = AutoTokenizer.from_pretrained(
         "AI_School_main_vllm/quantize_model/qwen2__5_14B",

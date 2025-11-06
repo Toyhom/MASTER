@@ -101,15 +101,15 @@ def main():
 # 创建采样参数对象
     print("start......")
     # 加载本地模型（请确保模型路径正确）
-    engine_7B = vllm.LLM(model="AI_School_main_vllm/quantize_model/qwen2__5_7B")
+    engine_7B = vllm.LLM(model="MASTER/quantize_model/qwen2__5_7B")
     # 初始化分词器
     tokenizer = AutoTokenizer.from_pretrained(
-        "AI_School_main_vllm/quantize_model/qwen2__5_7B",
+        "MASTER/quantize_model/qwen2__5_7B",
         trust_remote_code=True
     )
     print("LLM is ready")
     # 加载上轮对话数据
-    file_path = "AI_School_main_vllm/agentclass/debate/math/sbatch/output/first_turn.json"
+    file_path = "./sbatch/output/first_turn.json"
     prompt_first_dialogs, first_dialogs, answers = load_math_questions(file_path,tokenizer)
     print("dialogs are ready")
     # 批量解题，获取历史记录

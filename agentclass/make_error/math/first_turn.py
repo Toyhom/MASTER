@@ -105,15 +105,15 @@ def main():
     
     print("start......")
     # 加载本地模型（请确保模型路径正确）
-    engine_0_5B = vllm.LLM(model="AI_School_main_vllm/quantize_model/qwen2__5_0__5B")
+    engine_0_5B = vllm.LLM(model="MASTER/quantize_model/qwen2__5_0__5B")
     # 初始化分词器
     tokenizer = AutoTokenizer.from_pretrained(
-        "AI_School_main_vllm/quantize_model/qwen2__5_0__5B",
+        "MASTER/quantize_model/qwen2__5_0__5B",
         trust_remote_code=True
     )
     print("LLM is ready")
     # 加载数学题目数据
-    file_path = "AI_School_main_vllm/data/orca-math-word-200k/train-00000-of-00001.parquet"
+    file_path = "MASTER/data/orca-math-word-200k/train-00000-of-00001.parquet"
     prompt_questions, questions, answers = load_math_questions(file_path,tokenizer)
     print("questions are ready")
     # 批量解题，获取历史记录
